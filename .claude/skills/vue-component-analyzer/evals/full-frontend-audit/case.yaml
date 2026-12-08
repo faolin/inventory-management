@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: full-frontend-audit
+expected_outcome: |
+  A report.md that ranks verified performance and reuse findings across client/src with file:line locations, concrete suggested changes that follow the repo conventions, and no code changes.

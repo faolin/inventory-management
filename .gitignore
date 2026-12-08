@@ -53,3 +53,6 @@ logs/
 
 # Environment variables
 .env
+
+# Claude Code agent worktrees
+.claude/worktrees/

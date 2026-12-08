@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: orders-view-slow
+expected_outcome: |
+  A report.md focused on Orders.vue that identifies the per-render work (status counts recomputed by filtering orders from the template, etc.) with file:line, proposes computed-based fixes, and is honest about the impact at this data size.
