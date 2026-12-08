@@ -372,6 +372,12 @@ export default {
     selectLanguage: '言語を選択'
   },
 
+  theme: {
+    toggle: 'ダークモードを切り替え',
+    switchToDark: 'ダークモードに切り替え',
+    switchToLight: 'ライトモードに切り替え'
+  },
+
   // Reports
   reports: {
     title: 'パフォーマンスレポート',

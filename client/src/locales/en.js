@@ -372,6 +372,12 @@ export default {
     selectLanguage: 'Select Language'
   },
 
+  theme: {
+    toggle: 'Toggle dark mode',
+    switchToDark: 'Switch to dark mode',
+    switchToLight: 'Switch to light mode'
+  },
+
   // Reports
   reports: {
     title: 'Performance Reports',
