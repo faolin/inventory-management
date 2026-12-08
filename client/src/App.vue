@@ -22,8 +22,11 @@
           <router-link to="/demand" :class="{ active: $route.path === '/demand' }">
             {{ t('nav.demandForecast') }}
           </router-link>
+          <router-link to="/restocking" :class="{ active: $route.path === '/restocking' }">
+            {{ t('nav.restocking') }}
+          </router-link>
           <router-link to="/reports" :class="{ active: $route.path === '/reports' }">
-            Reports
+            {{ t('nav.reports') }}
           </router-link>
         </nav>
         <LanguageSwitcher />
@@ -198,21 +201,24 @@ body {
   align-items: center;
   padding: 0 2rem;
   height: 70px;
+  gap: 0.5rem;
 }
 
 .nav-container > .nav-tabs {
   margin-left: auto;
-  margin-right: 1rem;
+  margin-right: 0.5rem;
 }
 
 .nav-container > .language-switcher {
-  margin-right: 1rem;
+  margin-right: 0.5rem;
 }
 
 .logo {
   display: flex;
   align-items: baseline;
   gap: 0.75rem;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .logo h1 {
@@ -232,7 +238,19 @@ body {
 
 .nav-tabs {
   display: flex;
-  gap: 0.25rem;
+  gap: 0.125rem;
+  flex-shrink: 0;
+}
+
+.nav-container > .language-switcher,
+.nav-container > :last-child {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.top-nav button,
+.top-nav span {
+  white-space: nowrap;
 }
 
 .nav-tabs a {
@@ -244,6 +262,7 @@ body {
   border-radius: 6px;
   transition: all 0.2s ease;
   position: relative;
+  white-space: nowrap;
 }
 
 .nav-tabs a:hover {
@@ -264,6 +283,38 @@ body {
   right: 0;
   height: 2px;
   background: #2563eb;
+}
+
+@media (max-width: 1600px) {
+  .subtitle {
+    display: none;
+  }
+}
+
+@media (max-width: 1500px) {
+  .nav-container {
+    padding: 0 1rem;
+  }
+
+  .nav-tabs a {
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 1360px) {
+  .nav-container {
+    padding: 0 0.75rem;
+  }
+
+  .nav-tabs a {
+    padding: 0.5rem 0.5rem;
+    font-size: 0.813rem;
+  }
+
+  .top-nav .profile-name {
+    display: none;
+  }
 }
 
 .main-content {

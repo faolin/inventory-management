@@ -87,6 +87,7 @@ const close = () => {
 
 const formatDate = (dateString) => {
   const date = new Date(dateString)
+  if (isNaN(date.getTime())) return t('common.notAvailable')
   const locale = currentLocale.value === 'ja' ? 'ja-JP' : 'en-US'
   return date.toLocaleDateString(locale, {
     year: 'numeric',
