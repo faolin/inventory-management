@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: modals-extraction
+expected_outcome: |
+  A report.md with a refactor plan for the modal components: a shared base modal (props, events, slots), shared CSS, duplicated helpers moved to utils/composables, differences between copies called out, and an ordered plan.

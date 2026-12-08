@@ -83,6 +83,8 @@ export default {
     skus: 'SKUs',
     searchPlaceholder: 'Search by item name...',
     clearSearch: 'Clear search',
+    exportCsv: 'Export CSV',
+    exportCsvEmpty: 'No rows to export',
     totalItems: 'Total Items',
     totalValue: 'Total Value',
     lowStockItems: 'Low Stock Items',
@@ -97,8 +99,10 @@ export default {
       quantityOnHand: 'Quantity on Hand',
       reorderPoint: 'Reorder Point',
       unitCost: 'Unit Cost',
+      unitCostUsd: 'Unit Cost (USD)',
       unitPrice: 'Unit Price',
       totalValue: 'Total Value',
+      totalValueUsd: 'Total Value (USD)',
       location: 'Location',
       status: 'Status'
     }
@@ -368,6 +372,12 @@ export default {
     selectLanguage: 'Select Language'
   },
 
+  theme: {
+    toggle: 'Toggle dark mode',
+    switchToDark: 'Switch to dark mode',
+    switchToLight: 'Switch to light mode'
+  },
+
   // Reports
   reports: {
     title: 'Performance Reports',
@@ -377,6 +387,8 @@ export default {
     quarterLabel: 'Q{quarter}-{year}',
     monthLabel: '{month} {year}',
     notAvailable: 'N/A',
+    noData: 'No orders match the current filters.',
+    barLabel: '{month}: {revenue}',
     quarterly: {
       title: 'Quarterly Performance',
       quarter: 'Quarter',

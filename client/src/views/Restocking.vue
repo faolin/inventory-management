@@ -284,7 +284,7 @@ export default {
 .budget-value {
   font-size: 1.25rem;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--text);
 }
 
 .budget-body {
@@ -300,13 +300,13 @@ export default {
   display: flex;
   justify-content: space-between;
   font-size: 0.813rem;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .budget-help {
   margin-top: 0.5rem;
   font-size: 0.875rem;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .success-banner {
@@ -315,10 +315,10 @@ export default {
   gap: 0.25rem;
   margin-bottom: 1.5rem;
   padding: 1rem 1.25rem;
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
   border-radius: 8px;
-  color: #166534;
+  color: var(--success-text);
 }
 
 .submit-error {
@@ -327,7 +327,7 @@ export default {
 
 .place-order-btn {
   padding: 0.5rem 1.25rem;
-  background: #0f172a;
+  background: var(--btn-bg);
   color: white;
   border: none;
   border-radius: 6px;
@@ -337,17 +337,17 @@ export default {
 }
 
 .place-order-btn:hover:not(:disabled) {
-  background: #1e293b;
+  background: var(--btn-bg-hover);
 }
 
 .place-order-btn:disabled {
-  background: #cbd5e1;
+  background: var(--border-strong);
   cursor: not-allowed;
 }
 
 .empty {
   padding: 1.5rem;
-  color: #64748b;
+  color: var(--text-muted);
   text-align: center;
 }
 
@@ -362,8 +362,8 @@ export default {
 }
 
 tr.muted {
-  color: #94a3b8;
-  background: #f8fafc;
+  color: var(--text-faint);
+  background: var(--surface-2);
 }
 
 tr.muted .badge {
@@ -372,11 +372,11 @@ tr.muted .badge {
 
 .reason {
   font-size: 0.75rem;
-  color: #94a3b8;
+  color: var(--text-faint);
 }
 
 .partial {
   font-size: 0.75rem;
-  color: #b45309;
+  color: var(--warning-text);
 }
 </style>

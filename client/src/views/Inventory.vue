@@ -11,6 +11,7 @@
       <div class="card">
         <div class="card-header">
           <h3 class="card-title">{{ t('inventory.stockLevels') }} ({{ filteredItems.length }} {{ t('inventory.skus') }})</h3>
+          <div class="header-actions">
           <div class="search-box">
             <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
               <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
@@ -31,6 +32,19 @@
                 <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
               </svg>
             </button>
+          </div>
+          <button
+            type="button"
+            class="export-btn"
+            :disabled="filteredItems.length === 0"
+            :title="filteredItems.length === 0 ? t('inventory.exportCsvEmpty') : t('inventory.exportCsv')"
+            @click="exportCsv"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" />
+            </svg>
+            {{ t('inventory.exportCsv') }}
+          </button>
           </div>
         </div>
         <div class="table-container">
@@ -89,6 +103,7 @@ import { api } from '../api'
 import { useFilters } from '../composables/useFilters'
 import { useI18n } from '../composables/useI18n'
 import { formatCurrencyWithDecimals } from '../utils/currency'
+import { buildCsv, downloadCsv } from '../utils/csv'
 import InventoryDetailModal from '../components/InventoryDetailModal.vue'
 
 export default {
@@ -202,6 +217,28 @@ export default {
       showItemModal.value = true
     }
 
+    // Export exactly the rows shown (same order); numbers are plain USD values
+    const exportCsv = () => {
+      if (filteredItems.value.length === 0) return
+      const usd = (n) => (Number(n) || 0).toFixed(2)
+      const columns = [
+        { header: t('inventory.table.sku'), value: (i) => i.sku },
+        { header: t('inventory.table.itemName'), value: (i) => translateProductName(i.name) },
+        { header: t('inventory.table.category'), value: (i) => translateCategory(i.category) },
+        { header: t('inventory.table.warehouse'), value: (i) => translateWarehouse(i.warehouse) },
+        { header: t('inventory.table.quantityOnHand'), value: (i) => i.quantity_on_hand },
+        { header: t('inventory.table.reorderPoint'), value: (i) => i.reorder_point },
+        { header: t('inventory.table.unitCostUsd'), value: (i) => usd(i.unit_cost) },
+        { header: t('inventory.table.totalValueUsd'), value: (i) => usd(i.quantity_on_hand * i.unit_cost) },
+        { header: t('inventory.table.location'), value: (i) => translateWarehouse(i.location) },
+        { header: t('inventory.table.status'), value: (i) => getStockStatus(i) }
+      ]
+      const d = new Date()
+      const pad = (n) => String(n).padStart(2, '0')
+      const filename = `inventory-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.csv`
+      downloadCsv(filename, buildCsv(filteredItems.value, columns))
+    }
+
     onMounted(loadInventory)
 
     return {
@@ -221,7 +258,8 @@ export default {
       currentCurrency,
       formatCurrencyWithDecimals,
       translateProductName,
-      translateWarehouse
+      translateWarehouse,
+      exportCsv
     }
   }
 }
@@ -237,7 +275,7 @@ export default {
 }
 
 .page-header p {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 0.875rem;
 }
 
@@ -247,14 +285,52 @@ export default {
   align-items: center;
   gap: 1.5rem;
   padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border);
 }
 
 .card-title {
   font-size: 1rem;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--text);
   margin: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.875rem;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: var(--text);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.export-btn svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+}
+
+.export-btn:hover:not(:disabled) {
+  background: var(--surface-2);
+  border-color: var(--text-faint);
+}
+
+.export-btn:disabled {
+  color: var(--text-faint);
+  background: var(--surface-2);
+  cursor: not-allowed;
 }
 
 .search-box {
@@ -269,30 +345,30 @@ export default {
   left: 0.75rem;
   width: 18px;
   height: 18px;
-  color: #94a3b8;
+  color: var(--text-faint);
   pointer-events: none;
 }
 
 .search-input {
   width: 100%;
   padding: 0.5rem 2.5rem 0.5rem 2.5rem;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
   font-size: 0.875rem;
-  color: #0f172a;
-  background: #f8fafc;
+  color: var(--text);
+  background: var(--surface-2);
   transition: all 0.2s;
 }
 
 .search-input:focus {
   outline: none;
   border-color: #3b82f6;
-  background: white;
+  background: var(--surface);
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }
 
 .search-input::placeholder {
-  color: #94a3b8;
+  color: var(--text-faint);
 }
 
 .clear-search {
@@ -305,14 +381,14 @@ export default {
   background: transparent;
   border: none;
   border-radius: 4px;
-  color: #94a3b8;
+  color: var(--text-faint);
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .clear-search:hover {
-  background: #e2e8f0;
-  color: #64748b;
+  background: var(--track);
+  color: var(--text-muted);
 }
 
 .clear-search svg {
@@ -324,7 +400,7 @@ export default {
 .error {
   padding: 2rem;
   text-align: center;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .error {
@@ -337,6 +413,6 @@ export default {
 }
 
 .clickable-row:hover {
-  background: #eff6ff !important;
+  background: var(--info-bg) !important;
 }
 </style>
