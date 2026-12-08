@@ -83,6 +83,8 @@ export default {
     skus: 'SKU',
     searchPlaceholder: '品目名で検索...',
     clearSearch: '検索をクリア',
+    exportCsv: 'CSVエクスポート',
+    exportCsvEmpty: 'エクスポートする行がありません',
     totalItems: '総品目数',
     totalValue: '総価値',
     lowStockItems: '在庫僅少品目',
@@ -97,8 +99,10 @@ export default {
       quantityOnHand: '手持在庫数',
       reorderPoint: '再注文点',
       unitCost: '単価',
+      unitCostUsd: '単価 (USD)',
       unitPrice: '単価',
       totalValue: '総価値',
+      totalValueUsd: '総価値 (USD)',
       location: '場所',
       status: 'ステータス'
     }
@@ -377,6 +381,8 @@ export default {
     quarterLabel: '{year}年第{quarter}四半期',
     monthLabel: '{year}年{month}',
     notAvailable: '該当なし',
+    noData: '現在のフィルター条件に一致する注文はありません。',
+    barLabel: '{month}：{revenue}',
     quarterly: {
       title: '四半期業績',
       quarter: '四半期',
